@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>باقة ورد ثلاثية الأبعاد</title>
+<title>باقة ورد طبيعية</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100d1c;color:white;font-family:system-ui,sans-serif}
 body{background:radial-gradient(ellipse at 50% 42%,#49314d 0,#21172d 48%,#0d0a16 100%)}
@@ -14,8 +14,8 @@ h1{font-size:clamp(26px,7vw,42px);margin:0;font-weight:850}p{margin:8px 0;color:
 </style>
 </head>
 <body>
-<div id="stage"></div><div id="loading">جاري تجهيز الباقة ثلاثية الأبعاد…</div>
-<header><h1>باقة ورد لك</h1><p>هدية صغيرة مليانة حبّ وألوان</p></header>
+<div id="stage"></div><div id="loading">جاري تجهيز باقة الورد…</div>
+<header><h1>باقة ورد لك</h1><p>ورود طبيعية بتفاصيل ناعمة ولمسة واقعية</p></header>
 <div class="hint">اسحب بإصبعك لتدوير الباقة • المس الشاشة</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -31,19 +31,32 @@ const group=new THREE.Group();scene.add(group);
 const mat=(color,rough=.48,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,side:THREE.DoubleSide});
 const green=mat(0x287348),green2=mat(0x438c55),gold=mat(0xf6c65a,.3),pinkPaper=mat(0xf19abb,.38),paperLight=mat(0xffc9dc,.42),darkPink=mat(0xc34c82,.4);
 function mesh(geo,material,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;group.add(o);return o}
-function makePetal(material){
- const verts=[],inds=[],N=12,M=12;
- for(let i=0;i<=N;i++){const u=i/N;for(let j=0;j<=M;j++){const v=j/M;const width=Math.sin(Math.PI*u)*(.18+.12*v);const x=(v-.5)*2*width;const y=u*.82;const z=.12*Math.sin(Math.PI*u)+.18*v*v-.055*x*x;verts.push(x,y,z)}}
- for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;inds.push(a,b,a+1,b,b+1,a+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();return new THREE.Mesh(g,material);
+function rosePetal(material, width, height, curl){
+ const verts=[], inds=[], N=16, M=12;
+ for(let i=0;i<=N;i++){const u=i/N;for(let j=0;j<=M;j++){
+  const v=j/M, x=(v-.5)*2*width*Math.sin(Math.PI*(u*.88+.08));
+  const y=u*height;
+  const z=curl*u*u + .12*Math.sin(Math.PI*v)*Math.sin(Math.PI*u) + .08*Math.abs(v-.5);
+  verts.push(x,y,z);
+ }}
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;inds.push(a,a+1,b,b,a+1,b+1)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();
+ return new THREE.Mesh(g,material);
 }
 function flower(x,y,z,scale,colorA,colorB,rot=0){
  const f=new THREE.Group();f.position.set(x,y,z);f.rotation.y=rot;f.scale.setScalar(scale);group.add(f);
- const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,1.8,10),green);stem.position.y=-.92;stem.castShadow=true;f.add(stem);
- for(let q=0;q<2;q++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),q?green:green2);leaf.scale.set(.38,.09,.15);leaf.position.set(q?-.2:.22,-1.1-q*.25,0);leaf.rotation.z=q?-.48:.45;f.add(leaf)}
- const colors=[colorA,colorB];for(let layer=0;layer<2;layer++){for(let i=0;i<7;i++){const p=makePetal(mat(colors[(i+layer)%2],.32));const a=i*Math.PI*2/7+layer*.22;p.rotation.y=a;p.rotation.x=-.12+layer*.18;p.position.y=layer*.1;p.scale.setScalar(layer?.83:1);f.add(p)}}
- const center=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),gold);center.position.set(0,.18,.08);center.scale.set(1,.65,.65);f.add(center);
- for(let i=0;i<18;i++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.018,8,6),mat(0x9d5b25));const a=i*2.4;dot.position.set(Math.cos(a)*.11,.2+Math.sin(a)*.07,.15+Math.sin(a)*.1);f.add(dot)}
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,2.0,12),green);stem.position.y=-1.0;stem.castShadow=true;f.add(stem);
+ for(let q=0;q<3;q++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),q%2?green:green2);leaf.scale.set(.38,.075,.16);leaf.position.set(q===1?-.23:.23,-.95-q*.27,0);leaf.rotation.z=q===1?-.55:.5;f.add(leaf)}
+ const outer=mat(colorA,.3), inner=mat(colorB,.28);
+ // طبقات بتلات ورد ملتفة، من الخارج إلى قلب الوردة
+ const layers=[{n:9,r:.37,h:.66,w:.31,tilt:.48},{n:7,r:.27,h:.59,w:.27,tilt:.72},{n:6,r:.17,h:.49,w:.22,tilt:.98},{n:5,r:.09,h:.38,w:.17,tilt:1.2}];
+ for(let l=0;l<layers.length;l++){const L=layers[l];for(let i=0;i<L.n;i++){
+  const a=i*Math.PI*2/L.n+l*.43, p=rosePetal(l>1?inner:outer,L.w,L.h,.12+l*.035);
+  p.position.set(Math.cos(a)*L.r,.03+l*.075,Math.sin(a)*L.r);
+  p.rotation.y=-a;p.rotation.x=-L.tilt;p.rotation.z=Math.sin(a)*.12;
+  p.castShadow=true;f.add(p);
+ }}
+ const heart=new THREE.Mesh(new THREE.SphereGeometry(.15,24,18),inner);heart.scale.set(.82,1.2,.82);heart.position.y=.25;f.add(heart);
  return f;
 }
 // ترتيب زهور متدرج حول مركز الباقة
