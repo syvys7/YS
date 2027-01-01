@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>باقة ورد لك</title>
+<style>
+:root{--pink:#ff9ecb;--deep:#d82d70;--paper:#f6a7c9;--bg:#170e25}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 38%,#49304f 0,#24172f 48%,#100b1a 100%);display:grid;place-items:center;touch-action:pan-y}
+.scene{width:min(100vw,560px);height:min(92svh,760px);position:relative;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.glow{position:absolute;width:75%;height:35%;top:27%;border-radius:50%;background:#ff77b51c;filter:blur(42px)}
+h1{position:absolute;top:5%;margin:0;font-size:clamp(24px,6vw,36px);font-weight:800;letter-spacing:.3px;text-shadow:0 3px 18px #ff8dbb66}
+.sub{position:absolute;top:13%;font-size:14px;color:#f8c6dd}
+.bouquet{position:absolute;width:300px;height:440px;top:23%;transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(-12deg);transition:transform .12s linear;cursor:grab}
+.flower{position:absolute;width:112px;height:140px;transform-style:preserve-3d;animation:sway 4s ease-in-out infinite}
+.flower:nth-child(1){left:95px;top:0;--c:#e93670;--c2:#ff8eaf;transform:rotate(-4deg) scale(1.08);animation-delay:-1s}
+.flower:nth-child(2){left:22px;top:48px;--c:#ff7cae;--c2:#ffc0d7;transform:rotate(-24deg) scale(.92);animation-delay:-2s}
+.flower:nth-child(3){left:165px;top:48px;--c:#b51d5a;--c2:#f47ba9;transform:rotate(23deg) scale(.94);animation-delay:-.6s}
+.flower:nth-child(4){left:70px;top:105px;--c:#ed4f91;--c2:#ffb6d0;transform:rotate(-12deg) scale(.84);animation-delay:-1.6s}
+.flower:nth-child(5){left:137px;top:112px;--c:#f38db9;--c2:#ffe0ed;transform:rotate(14deg) scale(.82);animation-delay:-2.5s}
+.petal{position:absolute;left:50%;top:48%;width:37px;height:65px;margin-left:-18px;margin-top:-54px;border-radius:55% 55% 45% 45%;transform-origin:50% 86%;background:radial-gradient(ellipse at 40% 25%,#fff9 0 7%,var(--c2) 22%,var(--c) 76%,#8e1749 100%);box-shadow:inset -5px -6px 10px #7c174833,0 2px 8px #14071755;animation:open 2.8s cubic-bezier(.2,.8,.2,1) both}
+.petal:nth-child(1){transform:rotate(0deg) rotateX(15deg)}
+.petal:nth-child(2){transform:rotate(45deg) rotateX(15deg)}
+.petal:nth-child(3){transform:rotate(90deg) rotateX(15deg)}
+.petal:nth-child(4){transform:rotate(135deg) rotateX(15deg)}
+.petal:nth-child(5){transform:rotate(180deg) rotateX(15deg)}
+.petal:nth-child(6){transform:rotate(225deg) rotateX(15deg)}
+.petal:nth-child(7){transform:rotate(270deg) rotateX(15deg)}
+.petal:nth-child(8){transform:rotate(315deg) rotateX(15deg)}
+.center{position:absolute;left:50%;top:48%;width:25px;height:25px;margin:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,#f7c94a 28%,#b66a19 80%);box-shadow:0 0 15px #ffd36a88}
+.stem{position:absolute;left:50%;top:118px;width:7px;height:210px;margin-left:-3px;border-radius:9px;background:linear-gradient(90deg,#174b35,#62a76d,#174b35);transform:rotate(4deg);transform-origin:top}
+.leaf{position:absolute;top:210px;left:50%;width:55px;height:25px;background:linear-gradient(140deg,#8ac77e,#1d6848);border-radius:100% 0 100% 0;transform:rotate(-28deg);box-shadow:inset 0 -3px 4px #124b36}
+.leaf.l2{top:250px;transform:rotate(205deg);left:35%}
+.wrap{position:absolute;left:50%;top:245px;width:245px;height:170px;transform:translateX(-50%) rotateX(8deg);clip-path:polygon(8% 0,92% 0,72% 100%,28% 100%);background:linear-gradient(100deg,#d96d9e,#ffd0e2 24%,#f6a6c8 48%,#ffe0ec 72%,#d86a9d);filter:drop-shadow(0 15px 14px #0008)}
+.wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff4,transparent 30%,#a92e6740 52%,transparent 72%,#fff5)}
+.ribbon{position:absolute;left:50%;top:330px;width:130px;height:23px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#ffe5ef,#e96da4 55%,#a92b63);box-shadow:0 4px 10px #47142e99}
+.knot{position:absolute;left:50%;top:323px;width:25px;height:29px;transform:translateX(-50%);border-radius:45%;background:linear-gradient(135deg,#fff0f7,#d43d7e)}
+.bow{position:absolute;left:50%;top:321px;width:65px;height:38px;transform:translateX(-50%)}
+.bow:before,.bow:after{content:"";position:absolute;top:0;width:36px;height:30px;border:7px solid #f8b4d0;border-radius:70% 15% 70% 15%;background:#e86b9e}
+.bow:before{left:0;transform:rotate(25deg)}.bow:after{right:0;transform:scaleX(-1) rotate(25deg)}
+.butterfly{position:absolute;right:12%;top:33%;font-size:40px;filter:drop-shadow(0 4px 8px #55aaff99);animation:fly 5s ease-in-out infinite}
+.spark{position:absolute;color:#ffd8eb;font-size:20px;animation:twinkle 2s infinite alternate}
+.s1{top:31%;left:13%}.s2{top:47%;right:12%;animation-delay:.8s}.s3{bottom:20%;left:20%;animation-delay:1.2s}
+.hint{position:absolute;bottom:8%;font-size:13px;color:#e9c7da;background:#ffffff12;border:1px solid #ffffff20;border-radius:30px;padding:10px 17px}
+@keyframes open{0%{transform:rotate(var(--r,0deg)) scale(.12) rotateX(75deg);opacity:0}70%{opacity:1}100%{opacity:1}}
+@keyframes sway{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(-22px,-28px) rotate(12deg)}}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+@media(max-height:620px){.bouquet{top:18%;transform:scale(.8)}h1{top:2%}.sub{top:10%}.hint{bottom:2%}}
+</style>
+</head>
+<body>
+<main class="scene">
+<div class="glow"></div>
+<h1>باقة ورد لك</h1><div class="sub">هدية صغيرة مليانة حبّ وألوان</div>
+<div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+<div class="butterfly">🦋</div>
+<div class="bouquet" id="bouquet" aria-label="باقة ورود ثلاثية الأبعاد">
+<div class="flower"><span class="stem"></span><span class="leaf"></span><span class="leaf l2"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
+<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
+<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
+<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
+<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
+<div class="wrap"></div><div class="ribbon"></div><div class="bow"></div><div class="knot"></div>
+</div>
+<div class="hint">اسحب الباقة بإصبعك لتدويرها</div>
+</main>
+<script>
+const b=document.getElementById('bouquet');let down=false,lastX=0,lastY=0,rx=-5,ry=-12;
+function start(e){down=true;lastX=e.clientX;lastY=e.clientY;b.style.cursor='grabbing'}
+function move(e){if(!down)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;ry+=dx*.65;rx=Math.max(-35,Math.min(25,rx-dy*.35));lastX=e.clientX;lastY=e.clientY;b.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
+function end(){down=false;b.style.cursor='grab'}
+b.addEventListener('pointerdown',e=>{start(e);b.setPointerCapture(e.pointerId)});b.addEventListener('pointermove',move);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+</script>
+</body>
+</html>
