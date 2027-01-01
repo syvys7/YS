@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>باقة ورد طبيعية</title>
+<title>باقة ورد حقيقية</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100d1c;color:white;font-family:system-ui,sans-serif}
 body{background:radial-gradient(ellipse at 50% 42%,#49314d 0,#21172d 48%,#0d0a16 100%)}
@@ -15,13 +15,13 @@ h1{font-size:clamp(26px,7vw,42px);margin:0;font-weight:850}p{margin:8px 0;color:
 </head>
 <body>
 <div id="stage"></div><div id="loading">جاري تجهيز باقة الورد…</div>
-<header><h1>باقة ورد لك</h1><p>ورود طبيعية بتفاصيل ناعمة ولمسة واقعية</p></header>
+<header><h1>باقة ورد لك</h1><p>باقة ورد حقيقية بتفاصيلها الطبيعية</p></header>
 <div class="hint">اسحب بإصبعك لتدوير الباقة • المس الشاشة</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.getElementById('stage');
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x1a1025,.055);
-const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,3.3,10.8);camera.lookAt(0,2.25,0);
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,3.0,11.8);camera.lookAt(0,2.7,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffd9eb,0x263c35,2.1));
 const key=new THREE.DirectionalLight(0xffe4ee,3.2);key.position.set(-4,8,6);key.castShadow=true;scene.add(key);
@@ -59,25 +59,20 @@ function flower(x,y,z,scale,colorA,colorB,rot=0){
  const heart=new THREE.Mesh(new THREE.SphereGeometry(.15,24,18),inner);heart.scale.set(.82,1.2,.82);heart.position.y=.25;f.add(heart);
  return f;
 }
-// ترتيب زهور متدرج حول مركز الباقة
-flower(-1.28,3.55,.15,.94,0xe83e78,0xffa9c8,-.3);
-flower(0,4.15,.05,1.08,0xc92765,0xffa2c4,.2);
-flower(1.25,3.55,.12,.98,0xf05a91,0xffc1d7,.45);
-flower(-.62,2.92,.72,.82,0xf06c9f,0xffc4d9,-.5);
-flower(.7,2.95,.78,.84,0xd93675,0xffa8c8,.3);
-// غلاف مخروطي ورقي ثلاثي الأبعاد
-const wrap=new THREE.Mesh(new THREE.CylinderGeometry(.62,1.55,2.25,64,1,true),pinkPaper);wrap.position.set(0,1.2,0);wrap.rotation.x=-.08;wrap.castShadow=true;group.add(wrap);
-const inner=new THREE.Mesh(new THREE.CylinderGeometry(.58,.6,.08,48),darkPink);inner.position.set(0,2.32,0);group.add(inner);
-// طبقات ورق لامعة على جانبي الغلاف
-const flapGeo=new THREE.ConeGeometry(1.48,2.15,4,1,true);
-const flap1=new THREE.Mesh(flapGeo,paperLight);flap1.position.set(-.22,1.35,.05);flap1.rotation.z=.2;flap1.scale.set(.75,1,1);group.add(flap1);
-const flap2=new THREE.Mesh(flapGeo,pinkPaper);flap2.position.set(.25,1.35,.02);flap2.rotation.z=-.2;flap2.scale.set(.75,1,1);group.add(flap2);
-// شريط حول الغلاف وعقدة ثلاثية الأبعاد
-const ribbon=new THREE.Mesh(new THREE.TorusGeometry(.83,.075,12,64),darkPink);ribbon.position.set(0,.85,.05);ribbon.rotation.x=Math.PI/2;group.add(ribbon);
-function bowLoop(side){const g=new THREE.TorusGeometry(.28,.075,12,40,Math.PI*1.75);const o=new THREE.Mesh(g,mat(0xffb5d0,.3));o.position.set(side*.24,.95,.5);o.rotation.set(.2,side*.2,side*.55);o.scale.set(1,.72,1);group.add(o)}
-bowLoop(-1);bowLoop(1);const knot=mesh(new THREE.SphereGeometry(.14,20,16),mat(0xffd3e3,.28),0,.95,.58);knot.scale.set(1,1.1,.7);
-// قاعدة ظل ناعمة
-const floor=new THREE.Mesh(new THREE.CircleGeometry(2.3,64),new THREE.MeshBasicMaterial({color:0x21152c,transparent:true,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;group.add(floor);
+// صورة فوتوغرافية لباقة ورد حقيقية
+const bouquetTexture = new THREE.TextureLoader();
+const photoUrl = 'https://images.unsplash.com/photo-1680563899402-26c3a712831f?auto=format&fit=crop&fm=jpg&q=85&w=1800';
+bouquetTexture.load(photoUrl, texture=>{
+ texture.colorSpace=THREE.SRGBColorSpace;
+ const photoMat=new THREE.MeshBasicMaterial({map:texture});
+ const photo=new THREE.Mesh(new THREE.PlaneGeometry(4.8,6.4),photoMat);
+ photo.position.set(0,2.75,0);
+ photo.castShadow=false;
+ group.add(photo);
+ document.getElementById('loading').remove();
+},undefined,()=>{
+ document.getElementById('loading').textContent='تعذر تحميل صورة الباقة. تحقق من الاتصال بالإنترنت.';
+});
 // فراشة زرقاء مجسمة
 const butterfly=new THREE.Group();butterfly.position.set(2.15,4.05,.4);group.add(butterfly);
 const blue=mat(0x55b8ff,.28,.12),blue2=mat(0x9bdcff,.25);
@@ -91,6 +86,6 @@ function stop(){drag=false}renderer.domElement.addEventListener('pointerup',stop
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!drag)targetY+=.0018+vel;vel*=.96;group.rotation.y+=(targetY-group.rotation.y)*.045;group.rotation.x+=(targetX-group.rotation.x)*.045;group.position.y=Math.sin(t*.8)*.045;butterfly.position.y=4.05+Math.sin(t*1.7)*.16;butterfly.position.x=2.15+Math.sin(t*.8)*.22;butterfly.rotation.z=Math.sin(t*2)*.15;renderer.render(scene,camera)}
-animate();document.getElementById('loading').remove();
+animate();
 </script>
 </body></html>
