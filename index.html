@@ -1,77 +1,83 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>باقة ورد لك</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>باقة ورد ثلاثية الأبعاد</title>
 <style>
-:root{--pink:#ff9ecb;--deep:#d82d70;--paper:#f6a7c9;--bg:#170e25}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 38%,#49304f 0,#24172f 48%,#100b1a 100%);display:grid;place-items:center;touch-action:pan-y}
-.scene{width:min(100vw,560px);height:min(92svh,760px);position:relative;display:flex;align-items:center;justify-content:center;perspective:1000px}
-.glow{position:absolute;width:75%;height:35%;top:27%;border-radius:50%;background:#ff77b51c;filter:blur(42px)}
-h1{position:absolute;top:5%;margin:0;font-size:clamp(24px,6vw,36px);font-weight:800;letter-spacing:.3px;text-shadow:0 3px 18px #ff8dbb66}
-.sub{position:absolute;top:13%;font-size:14px;color:#f8c6dd}
-.bouquet{position:absolute;width:300px;height:440px;top:23%;transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(-12deg);transition:transform .12s linear;cursor:grab}
-.flower{position:absolute;width:112px;height:140px;transform-style:preserve-3d;animation:sway 4s ease-in-out infinite}
-.flower:nth-child(1){left:95px;top:0;--c:#e93670;--c2:#ff8eaf;transform:rotate(-4deg) scale(1.08);animation-delay:-1s}
-.flower:nth-child(2){left:22px;top:48px;--c:#ff7cae;--c2:#ffc0d7;transform:rotate(-24deg) scale(.92);animation-delay:-2s}
-.flower:nth-child(3){left:165px;top:48px;--c:#b51d5a;--c2:#f47ba9;transform:rotate(23deg) scale(.94);animation-delay:-.6s}
-.flower:nth-child(4){left:70px;top:105px;--c:#ed4f91;--c2:#ffb6d0;transform:rotate(-12deg) scale(.84);animation-delay:-1.6s}
-.flower:nth-child(5){left:137px;top:112px;--c:#f38db9;--c2:#ffe0ed;transform:rotate(14deg) scale(.82);animation-delay:-2.5s}
-.petal{position:absolute;left:50%;top:48%;width:37px;height:65px;margin-left:-18px;margin-top:-54px;border-radius:55% 55% 45% 45%;transform-origin:50% 86%;background:radial-gradient(ellipse at 40% 25%,#fff9 0 7%,var(--c2) 22%,var(--c) 76%,#8e1749 100%);box-shadow:inset -5px -6px 10px #7c174833,0 2px 8px #14071755;animation:open 2.8s cubic-bezier(.2,.8,.2,1) both}
-.petal:nth-child(1){transform:rotate(0deg) rotateX(15deg)}
-.petal:nth-child(2){transform:rotate(45deg) rotateX(15deg)}
-.petal:nth-child(3){transform:rotate(90deg) rotateX(15deg)}
-.petal:nth-child(4){transform:rotate(135deg) rotateX(15deg)}
-.petal:nth-child(5){transform:rotate(180deg) rotateX(15deg)}
-.petal:nth-child(6){transform:rotate(225deg) rotateX(15deg)}
-.petal:nth-child(7){transform:rotate(270deg) rotateX(15deg)}
-.petal:nth-child(8){transform:rotate(315deg) rotateX(15deg)}
-.center{position:absolute;left:50%;top:48%;width:25px;height:25px;margin:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,#f7c94a 28%,#b66a19 80%);box-shadow:0 0 15px #ffd36a88}
-.stem{position:absolute;left:50%;top:118px;width:7px;height:210px;margin-left:-3px;border-radius:9px;background:linear-gradient(90deg,#174b35,#62a76d,#174b35);transform:rotate(4deg);transform-origin:top}
-.leaf{position:absolute;top:210px;left:50%;width:55px;height:25px;background:linear-gradient(140deg,#8ac77e,#1d6848);border-radius:100% 0 100% 0;transform:rotate(-28deg);box-shadow:inset 0 -3px 4px #124b36}
-.leaf.l2{top:250px;transform:rotate(205deg);left:35%}
-.wrap{position:absolute;left:50%;top:245px;width:245px;height:170px;transform:translateX(-50%) rotateX(8deg);clip-path:polygon(8% 0,92% 0,72% 100%,28% 100%);background:linear-gradient(100deg,#d96d9e,#ffd0e2 24%,#f6a6c8 48%,#ffe0ec 72%,#d86a9d);filter:drop-shadow(0 15px 14px #0008)}
-.wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff4,transparent 30%,#a92e6740 52%,transparent 72%,#fff5)}
-.ribbon{position:absolute;left:50%;top:330px;width:130px;height:23px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#ffe5ef,#e96da4 55%,#a92b63);box-shadow:0 4px 10px #47142e99}
-.knot{position:absolute;left:50%;top:323px;width:25px;height:29px;transform:translateX(-50%);border-radius:45%;background:linear-gradient(135deg,#fff0f7,#d43d7e)}
-.bow{position:absolute;left:50%;top:321px;width:65px;height:38px;transform:translateX(-50%)}
-.bow:before,.bow:after{content:"";position:absolute;top:0;width:36px;height:30px;border:7px solid #f8b4d0;border-radius:70% 15% 70% 15%;background:#e86b9e}
-.bow:before{left:0;transform:rotate(25deg)}.bow:after{right:0;transform:scaleX(-1) rotate(25deg)}
-.butterfly{position:absolute;right:12%;top:33%;font-size:40px;filter:drop-shadow(0 4px 8px #55aaff99);animation:fly 5s ease-in-out infinite}
-.spark{position:absolute;color:#ffd8eb;font-size:20px;animation:twinkle 2s infinite alternate}
-.s1{top:31%;left:13%}.s2{top:47%;right:12%;animation-delay:.8s}.s3{bottom:20%;left:20%;animation-delay:1.2s}
-.hint{position:absolute;bottom:8%;font-size:13px;color:#e9c7da;background:#ffffff12;border:1px solid #ffffff20;border-radius:30px;padding:10px 17px}
-@keyframes open{0%{transform:rotate(var(--r,0deg)) scale(.12) rotateX(75deg);opacity:0}70%{opacity:1}100%{opacity:1}}
-@keyframes sway{0%,100%{translate:0 0}50%{translate:0 -6px}}
-@keyframes fly{0%,100%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(-22px,-28px) rotate(12deg)}}
-@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
-@media(max-height:620px){.bouquet{top:18%;transform:scale(.8)}h1{top:2%}.sub{top:10%}.hint{bottom:2%}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100d1c;color:white;font-family:system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% 42%,#49314d 0,#21172d 48%,#0d0a16 100%)}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+header{position:absolute;top:5%;left:0;width:100%;text-align:center;pointer-events:none;text-shadow:0 3px 18px #ff83b8}
+h1{font-size:clamp(26px,7vw,42px);margin:0;font-weight:850}p{margin:8px 0;color:#f7c6dc;font-size:14px}
+.hint{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffff16;border:1px solid #ffffff35;padding:11px 18px;border-radius:30px;color:#f9d9e8;font-size:13px;backdrop-filter:blur(10px);pointer-events:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#ffd8e9;background:#140f20;font-size:15px}
 </style>
 </head>
 <body>
-<main class="scene">
-<div class="glow"></div>
-<h1>باقة ورد لك</h1><div class="sub">هدية صغيرة مليانة حبّ وألوان</div>
-<div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
-<div class="butterfly">🦋</div>
-<div class="bouquet" id="bouquet" aria-label="باقة ورود ثلاثية الأبعاد">
-<div class="flower"><span class="stem"></span><span class="leaf"></span><span class="leaf l2"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
-<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
-<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
-<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
-<div class="flower"><span class="stem"></span><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><b class="center"></b></div>
-<div class="wrap"></div><div class="ribbon"></div><div class="bow"></div><div class="knot"></div>
-</div>
-<div class="hint">اسحب الباقة بإصبعك لتدويرها</div>
-</main>
-<script>
-const b=document.getElementById('bouquet');let down=false,lastX=0,lastY=0,rx=-5,ry=-12;
-function start(e){down=true;lastX=e.clientX;lastY=e.clientY;b.style.cursor='grabbing'}
-function move(e){if(!down)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;ry+=dx*.65;rx=Math.max(-35,Math.min(25,rx-dy*.35));lastX=e.clientX;lastY=e.clientY;b.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
-function end(){down=false;b.style.cursor='grab'}
-b.addEventListener('pointerdown',e=>{start(e);b.setPointerCapture(e.pointerId)});b.addEventListener('pointermove',move);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+<div id="stage"></div><div id="loading">جاري تجهيز الباقة ثلاثية الأبعاد…</div>
+<header><h1>باقة ورد لك</h1><p>هدية صغيرة مليانة حبّ وألوان</p></header>
+<div class="hint">اسحب بإصبعك لتدوير الباقة • المس الشاشة</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('stage');
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x1a1025,.055);
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,3.3,10.8);camera.lookAt(0,2.25,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffd9eb,0x263c35,2.1));
+const key=new THREE.DirectionalLight(0xffe4ee,3.2);key.position.set(-4,8,6);key.castShadow=true;scene.add(key);
+const rim=new THREE.PointLight(0xff579b,34,12);rim.position.set(4,4,-3);scene.add(rim);
+const fill=new THREE.PointLight(0x8bbdff,18,10);fill.position.set(-4,2,3);scene.add(fill);
+const group=new THREE.Group();scene.add(group);
+const mat=(color,rough=.48,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,side:THREE.DoubleSide});
+const green=mat(0x287348),green2=mat(0x438c55),gold=mat(0xf6c65a,.3),pinkPaper=mat(0xf19abb,.38),paperLight=mat(0xffc9dc,.42),darkPink=mat(0xc34c82,.4);
+function mesh(geo,material,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;group.add(o);return o}
+function makePetal(material){
+ const verts=[],inds=[],N=12,M=12;
+ for(let i=0;i<=N;i++){const u=i/N;for(let j=0;j<=M;j++){const v=j/M;const width=Math.sin(Math.PI*u)*(.18+.12*v);const x=(v-.5)*2*width;const y=u*.82;const z=.12*Math.sin(Math.PI*u)+.18*v*v-.055*x*x;verts.push(x,y,z)}}
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;inds.push(a,b,a+1,b,b+1,a+1)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();return new THREE.Mesh(g,material);
+}
+function flower(x,y,z,scale,colorA,colorB,rot=0){
+ const f=new THREE.Group();f.position.set(x,y,z);f.rotation.y=rot;f.scale.setScalar(scale);group.add(f);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,1.8,10),green);stem.position.y=-.92;stem.castShadow=true;f.add(stem);
+ for(let q=0;q<2;q++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),q?green:green2);leaf.scale.set(.38,.09,.15);leaf.position.set(q?-.2:.22,-1.1-q*.25,0);leaf.rotation.z=q?-.48:.45;f.add(leaf)}
+ const colors=[colorA,colorB];for(let layer=0;layer<2;layer++){for(let i=0;i<7;i++){const p=makePetal(mat(colors[(i+layer)%2],.32));const a=i*Math.PI*2/7+layer*.22;p.rotation.y=a;p.rotation.x=-.12+layer*.18;p.position.y=layer*.1;p.scale.setScalar(layer?.83:1);f.add(p)}}
+ const center=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),gold);center.position.set(0,.18,.08);center.scale.set(1,.65,.65);f.add(center);
+ for(let i=0;i<18;i++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.018,8,6),mat(0x9d5b25));const a=i*2.4;dot.position.set(Math.cos(a)*.11,.2+Math.sin(a)*.07,.15+Math.sin(a)*.1);f.add(dot)}
+ return f;
+}
+// ترتيب زهور متدرج حول مركز الباقة
+flower(-1.28,3.55,.15,.94,0xe83e78,0xffa9c8,-.3);
+flower(0,4.15,.05,1.08,0xc92765,0xffa2c4,.2);
+flower(1.25,3.55,.12,.98,0xf05a91,0xffc1d7,.45);
+flower(-.62,2.92,.72,.82,0xf06c9f,0xffc4d9,-.5);
+flower(.7,2.95,.78,.84,0xd93675,0xffa8c8,.3);
+// غلاف مخروطي ورقي ثلاثي الأبعاد
+const wrap=new THREE.Mesh(new THREE.CylinderGeometry(.62,1.55,2.25,64,1,true),pinkPaper);wrap.position.set(0,1.2,0);wrap.rotation.x=-.08;wrap.castShadow=true;group.add(wrap);
+const inner=new THREE.Mesh(new THREE.CylinderGeometry(.58,.6,.08,48),darkPink);inner.position.set(0,2.32,0);group.add(inner);
+// طبقات ورق لامعة على جانبي الغلاف
+const flapGeo=new THREE.ConeGeometry(1.48,2.15,4,1,true);
+const flap1=new THREE.Mesh(flapGeo,paperLight);flap1.position.set(-.22,1.35,.05);flap1.rotation.z=.2;flap1.scale.set(.75,1,1);group.add(flap1);
+const flap2=new THREE.Mesh(flapGeo,pinkPaper);flap2.position.set(.25,1.35,.02);flap2.rotation.z=-.2;flap2.scale.set(.75,1,1);group.add(flap2);
+// شريط حول الغلاف وعقدة ثلاثية الأبعاد
+const ribbon=new THREE.Mesh(new THREE.TorusGeometry(.83,.075,12,64),darkPink);ribbon.position.set(0,.85,.05);ribbon.rotation.x=Math.PI/2;group.add(ribbon);
+function bowLoop(side){const g=new THREE.TorusGeometry(.28,.075,12,40,Math.PI*1.75);const o=new THREE.Mesh(g,mat(0xffb5d0,.3));o.position.set(side*.24,.95,.5);o.rotation.set(.2,side*.2,side*.55);o.scale.set(1,.72,1);group.add(o)}
+bowLoop(-1);bowLoop(1);const knot=mesh(new THREE.SphereGeometry(.14,20,16),mat(0xffd3e3,.28),0,.95,.58);knot.scale.set(1,1.1,.7);
+// قاعدة ظل ناعمة
+const floor=new THREE.Mesh(new THREE.CircleGeometry(2.3,64),new THREE.MeshBasicMaterial({color:0x21152c,transparent:true,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;group.add(floor);
+// فراشة زرقاء مجسمة
+const butterfly=new THREE.Group();butterfly.position.set(2.15,4.05,.4);group.add(butterfly);
+const blue=mat(0x55b8ff,.28,.12),blue2=mat(0x9bdcff,.25);
+for(const s of [-1,1]){const wing=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),s===1?blue:blue2);wing.scale.set(.36,.52,.09);wing.position.set(s*.25,.05,0);wing.rotation.z=s*.35;butterfly.add(wing);const lower=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),blue);lower.scale.set(.22,.3,.07);lower.position.set(s*.2,-.28,.02);butterfly.add(lower)}
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.045,.4,4,8),mat(0x26334d));body.rotation.z=Math.PI/2;butterfly.add(body);
+const groundGlow=new THREE.PointLight(0xff7eb5,18,8);groundGlow.position.set(0,1,2);group.add(groundGlow);
+let targetX=-.08,targetY=-.18,drag=false,px=0,py=0,vel=0;
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;targetY+=dx*.008;targetX=Math.max(-.55,Math.min(.45,targetX+dy*.004));vel=dx*.0008;px=e.clientX;py=e.clientY});
+function stop(){drag=false}renderer.domElement.addEventListener('pointerup',stop);renderer.domElement.addEventListener('pointercancel',stop);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!drag)targetY+=.0018+vel;vel*=.96;group.rotation.y+=(targetY-group.rotation.y)*.045;group.rotation.x+=(targetX-group.rotation.x)*.045;group.position.y=Math.sin(t*.8)*.045;butterfly.position.y=4.05+Math.sin(t*1.7)*.16;butterfly.position.x=2.15+Math.sin(t*.8)*.22;butterfly.rotation.z=Math.sin(t*2)*.15;renderer.render(scene,camera)}
+animate();document.getElementById('loading').remove();
 </script>
-</body>
-</html>
+</body></html>
