@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>باقة ورد ثلاثية الأبعاد</title>
+<title>باقة ورد ثلاثية الأبعاد كاملة</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100b1b;color:#fff;font-family:system-ui,sans-serif}
 body{background:radial-gradient(ellipse at 50% 42%,#51354f 0,#24172d 55%,#0d0915 100%)}
@@ -60,6 +60,19 @@ positions.forEach((p,i)=>makeRose(bouquet,p[0],p[1],p[2],i===10?.82:.88,palette[
 // broad folded wrapping paper: tapered cone and overlapping paper flares
 const wrapMat=material(0xe9a0bd,.52),wrapLight=material(0xffc6d8,.48),wrapDark=material(0xc96d99,.5);
 addMesh(bouquet,new THREE.CylinderGeometry(1.75,.48,2.65,64,1,true),wrapMat,0,1.35,0,0,0,0);
+// solid rounded base and raised paper pleats give the wrapper real volume
+addMesh(bouquet,new THREE.CylinderGeometry(.49,.43,.16,48),wrapDark,0,.08,0);
+for(let i=0;i<14;i++){
+ const a=i*Math.PI*2/14;
+ const pts=[];
+ for(let j=0;j<=12;j++){
+  const t=j/12, y=.18+t*2.48, radius=.48+t*1.27+.018;
+  pts.push(new THREE.Vector3(Math.cos(a)*radius,y,Math.sin(a)*radius));
+ }
+ const curve=new THREE.CatmullRomCurve3(pts);
+ const fold=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.018,6,false),i%2?wrapLight:wrapDark);
+ fold.castShadow=true;bouquet.add(fold);
+}
 addMesh(bouquet,new THREE.CylinderGeometry(1.77,1.72,.12,64,1,true),wrapLight,0,2.67,0);
 for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const flap=addMesh(bouquet,new THREE.SphereGeometry(1,24,16),i%2?wrapLight:wrapDark,Math.cos(a)*.92,2.38,Math.sin(a)*.5,0,0,a);flap.scale.set(.5,1.35,.055);flap.rotation.z=-Math.cos(a)*.25}
 const band=addMesh(bouquet,new THREE.TorusGeometry(.78,.075,12,64),gold,0,.48,0,Math.PI/2,0,0);band.scale.set(1,.8,1);
