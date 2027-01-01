@@ -35,12 +35,59 @@ function makeRose(parent,x,y,z,scale,colors,tilt=0){
  const stem=addMesh(f,new THREE.CylinderGeometry(.025,.045,2.5,10),green,0,-1.05,0);
  leaf(f,-.18,-.83,.02,-.55,.8);leaf(f,.2,-1.18,.03,.55,.72);
  const [outer,inner,core]=colors.map(c=>material(c,.32));
- // layered, cupped petals facing the viewer
- const rings=[{n:11,r:.34,sx:.23,sy:.38,sz:.105,y:0,tw:.55,mat:outer},{n:9,r:.24,sx:.205,sy:.32,sz:.10,y:.035,tw:.85,mat:outer},{n:7,r:.145,sx:.16,sy:.25,sz:.085,y:.075,tw:1.05,mat:inner},{n:5,r:.07,sx:.12,sy:.18,sz:.07,y:.105,tw:1.2,mat:inner}];
- for(let k=0;k<rings.length;k++){const R=rings[k];for(let i=0;i<R.n;i++){const a=i*Math.PI*2/R.n+k*.34;const p=addMesh(f,new THREE.SphereGeometry(1,20,16),R.mat,Math.cos(a)*R.r,R.y+Math.sin(a)*R.r*.42,Math.sin(a)*R.r*.22,0,0,a);p.scale.set(R.sx,R.sy,R.sz);p.rotation.z=a*.75;}}
- const center=addMesh(f,new THREE.SphereGeometry(.115,20,16),core,0,.12,.05);center.scale.set(.9,1.15,.75);
- // curled inner bud
- for(let i=0;i<3;i++){const p=addMesh(f,new THREE.SphereGeometry(1,16,12),i%2?inner:core,(i-1)*.055,.19,.07,0,0,(i-1)*.45);p.scale.set(.075,.13,.055)}
+ // Individually curved, thin 3D petals instead of smooth sphere-like blobs
+ function petalGeometry(width,length,cup){
+  const verts=[],uv=[],indices=[],U=12,V=16;
+  for(let j=0;j<=V;j++){
+   const v=j/V;
+   for(let i=0;i<=U;i++){
+    const u=i/U, side=(u-.5)*2;
+    const spread=Math.pow(Math.sin(Math.PI*(.12+.88*v)),.55);
+    const x=side*width*spread;
+    const y=v*length;
+    const z=cup*(side*side)*(.25+.75*v)+.035*Math.sin(v*Math.PI);
+    verts.push(x,y,z);uv.push(u,v);
+   }
+  }
+  for(let j=0;j<V;j++)for(let i=0;i<U;i++){
+   const a=j*(U+1)+i,b=a+U+1;
+   indices.push(a,b,a+1,b,b+1,a+1);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(indices);g.computeVertexNormals();return g;
+ }
+ const petalLayers=[
+  {n:10,r:.10,w:.235,l:.58,c:.15,mat:outer,tw:.20},
+  {n:9,r:.08,w:.205,l:.49,c:.17,mat:outer,tw:.36},
+  {n:7,r:.045,w:.165,l:.37,c:.19,mat:inner,tw:.55},
+  {n:5,r:.02,w:.125,l:.27,c:.20,mat:inner,tw:.78}
+ ];
+ for(let k=0;k<petalLayers.length;k++){
+  const R=petalLayers[k],geo=petalGeometry(R.w,R.l,R.c);
+  for(let i=0;i<R.n;i++){
+   const a=i*Math.PI*2/R.n+k*.29;
+   const petal=new THREE.Mesh(geo,R.mat);
+   petal.position.set(Math.cos(a)*R.r,Math.sin(a)*R.r*.55,.035+k*.018);
+   petal.rotation.z=a-Math.PI/2+(Math.random()-.5)*.10;
+   petal.rotation.x=(Math.random()-.5)*.12;
+   petal.castShadow=true;petal.receiveShadow=true;f.add(petal);
+  }
+ }
+ // curled central petals create a natural rose spiral
+ for(let i=0;i<5;i++){
+  const a=i*2.4, bud=addMesh(f,new THREE.SphereGeometry(1,18,14),i%2?inner:core,
+   Math.cos(a)*.055,.045+Math.sin(a)*.045,.13,0,0,a);
+  bud.scale.set(.075,.13,.055);
+ }
+ // green sepals visible beneath the flower head
+ for(let i=0;i<5;i++){
+  const a=i*Math.PI*2/5;
+  const sepal=addMesh(f,new THREE.ConeGeometry(.075,.34,7),green,
+   Math.cos(a)*.12,-.16,0,0,0,a-Math.PI/2);
+  sepal.rotation.x=Math.PI/2;
+ }
  return f;
 }
 // stems and foliage behind the wrapper
