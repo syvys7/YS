@@ -61,12 +61,12 @@ function flower(x,y,z,scale,colorA,colorB,rot=0){
 }
 // صورة فوتوغرافية لباقة ورد حقيقية
 const bouquetTexture = new THREE.TextureLoader();
-const photoUrl = 'https://images.unsplash.com/photo-1680563899402-26c3a712831f?auto=format&fit=crop&fm=jpg&q=85&w=1800';
+const photoUrl = 'https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&fm=jpg&q=90&w=1800';
 bouquetTexture.load(photoUrl, texture=>{
  texture.colorSpace=THREE.SRGBColorSpace;
- const photoMat=new THREE.MeshBasicMaterial({map:texture});
- const photo=new THREE.Mesh(new THREE.PlaneGeometry(4.8,6.4),photoMat);
- photo.position.set(0,2.75,0);
+ const photoMat=new THREE.MeshBasicMaterial({map:texture,depthTest:false,depthWrite:false});
+ const photo=new THREE.Mesh(new THREE.PlaneGeometry(6.0,7.6),photoMat);
+ photo.position.set(0,2.75,2.6); photo.renderOrder=1;
  photo.castShadow=false;
  group.add(photo);
  document.getElementById('loading').remove();
@@ -74,7 +74,7 @@ bouquetTexture.load(photoUrl, texture=>{
  document.getElementById('loading').textContent='تعذر تحميل صورة الباقة. تحقق من الاتصال بالإنترنت.';
 });
 // فراشة زرقاء مجسمة
-const butterfly=new THREE.Group();butterfly.position.set(2.15,4.05,.4);group.add(butterfly);
+const butterfly=new THREE.Group();butterfly.position.set(2.15,4.05,3.0);butterfly.renderOrder=2;group.add(butterfly);
 const blue=mat(0x55b8ff,.28,.12),blue2=mat(0x9bdcff,.25);
 for(const s of [-1,1]){const wing=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),s===1?blue:blue2);wing.scale.set(.36,.52,.09);wing.position.set(s*.25,.05,0);wing.rotation.z=s*.35;butterfly.add(wing);const lower=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),blue);lower.scale.set(.22,.3,.07);lower.position.set(s*.2,-.28,.02);butterfly.add(lower)}
 const body=new THREE.Mesh(new THREE.CapsuleGeometry(.045,.4,4,8),mat(0x26334d));body.rotation.z=Math.PI/2;butterfly.add(body);
