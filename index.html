@@ -2,90 +2,81 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>باقة ورد حقيقية</title>
+<title>باقة ورد ثلاثية الأبعاد</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100d1c;color:white;font-family:system-ui,sans-serif}
-body{background:radial-gradient(ellipse at 50% 42%,#49314d 0,#21172d 48%,#0d0a16 100%)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100b1b;color:#fff;font-family:system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% 42%,#51354f 0,#24172d 55%,#0d0915 100%)}
 #stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
-header{position:absolute;top:5%;left:0;width:100%;text-align:center;pointer-events:none;text-shadow:0 3px 18px #ff83b8}
-h1{font-size:clamp(26px,7vw,42px);margin:0;font-weight:850}p{margin:8px 0;color:#f7c6dc;font-size:14px}
+header{position:absolute;top:5%;left:0;width:100%;text-align:center;pointer-events:none;text-shadow:0 3px 20px #ff83b8}
+h1{font-size:clamp(27px,7vw,43px);margin:0;font-weight:850}p{margin:8px 0;color:#f7c6dc;font-size:14px}
 .hint{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffff16;border:1px solid #ffffff35;padding:11px 18px;border-radius:30px;color:#f9d9e8;font-size:13px;backdrop-filter:blur(10px);pointer-events:none}
-#loading{position:absolute;inset:0;display:grid;place-items:center;color:#ffd8e9;background:#140f20;font-size:15px}
-</style>
-</head>
-<body>
-<div id="stage"></div><div id="loading">جاري تجهيز باقة الورد…</div>
-<header><h1>باقة ورد لك</h1><p>باقة ورد حقيقية بتفاصيلها الطبيعية</p></header>
-<div class="hint">اسحب بإصبعك لتدوير الباقة • المس الشاشة</div>
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#ffd8e9;background:#140f20;font-size:15px;z-index:5}
+</style></head><body>
+<div id="stage"></div><div id="loading">جاري تشكيل باقة الورد ثلاثية الأبعاد…</div>
+<header><h1>باقة ورد لك</h1><p>باقة كاملة بتفاصيل ثلاثية الأبعاد</p></header>
+<div class="hint">اسحب بإصبعك لتدوير الباقة ومشاهدتها من كل الجهات</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.getElementById('stage');
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x1a1025,.055);
-const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,3.0,11.8);camera.lookAt(0,2.7,0);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffd9eb,0x263c35,2.1));
-const key=new THREE.DirectionalLight(0xffe4ee,3.2);key.position.set(-4,8,6);key.castShadow=true;scene.add(key);
-const rim=new THREE.PointLight(0xff579b,34,12);rim.position.set(4,4,-3);scene.add(rim);
-const fill=new THREE.PointLight(0x8bbdff,18,10);fill.position.set(-4,2,3);scene.add(fill);
-const group=new THREE.Group();scene.add(group);
-const mat=(color,rough=.48,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,side:THREE.DoubleSide});
-const green=mat(0x287348),green2=mat(0x438c55),gold=mat(0xf6c65a,.3),pinkPaper=mat(0xf19abb,.38),paperLight=mat(0xffc9dc,.42),darkPink=mat(0xc34c82,.4);
-function mesh(geo,material,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;group.add(o);return o}
-function rosePetal(material, width, height, curl){
- const verts=[], inds=[], N=16, M=12;
- for(let i=0;i<=N;i++){const u=i/N;for(let j=0;j<=M;j++){
-  const v=j/M, x=(v-.5)*2*width*Math.sin(Math.PI*(u*.88+.08));
-  const y=u*height;
-  const z=curl*u*u + .12*Math.sin(Math.PI*v)*Math.sin(Math.PI*u) + .08*Math.abs(v-.5);
-  verts.push(x,y,z);
- }}
- for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;inds.push(a,a+1,b,b,a+1,b+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();
- return new THREE.Mesh(g,material);
-}
-function flower(x,y,z,scale,colorA,colorB,rot=0){
- const f=new THREE.Group();f.position.set(x,y,z);f.rotation.y=rot;f.scale.setScalar(scale);group.add(f);
- const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,2.0,12),green);stem.position.y=-1.0;stem.castShadow=true;f.add(stem);
- for(let q=0;q<3;q++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),q%2?green:green2);leaf.scale.set(.38,.075,.16);leaf.position.set(q===1?-.23:.23,-.95-q*.27,0);leaf.rotation.z=q===1?-.55:.5;f.add(leaf)}
- const outer=mat(colorA,.3), inner=mat(colorB,.28);
- // طبقات بتلات ورد ملتفة، من الخارج إلى قلب الوردة
- const layers=[{n:9,r:.37,h:.66,w:.31,tilt:.48},{n:7,r:.27,h:.59,w:.27,tilt:.72},{n:6,r:.17,h:.49,w:.22,tilt:.98},{n:5,r:.09,h:.38,w:.17,tilt:1.2}];
- for(let l=0;l<layers.length;l++){const L=layers[l];for(let i=0;i<L.n;i++){
-  const a=i*Math.PI*2/L.n+l*.43, p=rosePetal(l>1?inner:outer,L.w,L.h,.12+l*.035);
-  p.position.set(Math.cos(a)*L.r,.03+l*.075,Math.sin(a)*L.r);
-  p.rotation.y=-a;p.rotation.x=-L.tilt;p.rotation.z=Math.sin(a)*.12;
-  p.castShadow=true;f.add(p);
- }}
- const heart=new THREE.Mesh(new THREE.SphereGeometry(.15,24,18),inner);heart.scale.set(.82,1.2,.82);heart.position.y=.25;f.add(heart);
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x1a1025,.035);
+const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);camera.position.set(0,3.3,12.5);camera.lookAt(0,2.45,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffe5ef,0x253326,2.2));
+const key=new THREE.DirectionalLight(0xffe8ed,3.4);key.position.set(-4,8,7);key.castShadow=true;scene.add(key);
+const rim=new THREE.PointLight(0xff579b,30,13);rim.position.set(4,4,-3);scene.add(rim);
+const fill=new THREE.PointLight(0xa4caff,15,12);fill.position.set(-4,3,4);scene.add(fill);
+const bouquet=new THREE.Group();scene.add(bouquet);
+const material=(c,r=.45,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,side:THREE.DoubleSide});
+const green=material(0x245f39),leafMat=material(0x347d48),leafLight=material(0x57965a),gold=material(0xe9b84e,.3);
+function addMesh(parent,geo,mat,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function leaf(parent,x,y,z,angle,size=1){const l=addMesh(parent,new THREE.SphereGeometry(1,20,14),Math.random()>.5?leafMat:leafLight,x,y,z,0,0,angle);l.scale.set(.16*size,.48*size,.07*size);return l}
+function makeRose(parent,x,y,z,scale,colors,tilt=0){
+ const f=new THREE.Group();f.position.set(x,y,z);f.scale.setScalar(scale);f.rotation.x=tilt;parent.add(f);
+ const stem=addMesh(f,new THREE.CylinderGeometry(.025,.045,2.5,10),green,0,-1.05,0);
+ leaf(f,-.18,-.83,.02,-.55,.8);leaf(f,.2,-1.18,.03,.55,.72);
+ const [outer,inner,core]=colors.map(c=>material(c,.32));
+ // layered, cupped petals facing the viewer
+ const rings=[{n:11,r:.34,sx:.23,sy:.38,sz:.105,y:0,tw:.55,mat:outer},{n:9,r:.24,sx:.205,sy:.32,sz:.10,y:.035,tw:.85,mat:outer},{n:7,r:.145,sx:.16,sy:.25,sz:.085,y:.075,tw:1.05,mat:inner},{n:5,r:.07,sx:.12,sy:.18,sz:.07,y:.105,tw:1.2,mat:inner}];
+ for(let k=0;k<rings.length;k++){const R=rings[k];for(let i=0;i<R.n;i++){const a=i*Math.PI*2/R.n+k*.34;const p=addMesh(f,new THREE.SphereGeometry(1,20,16),R.mat,Math.cos(a)*R.r,R.y+Math.sin(a)*R.r*.42,Math.sin(a)*R.r*.22,0,0,a);p.scale.set(R.sx,R.sy,R.sz);p.rotation.z=a*.75;}}
+ const center=addMesh(f,new THREE.SphereGeometry(.115,20,16),core,0,.12,.05);center.scale.set(.9,1.15,.75);
+ // curled inner bud
+ for(let i=0;i<3;i++){const p=addMesh(f,new THREE.SphereGeometry(1,16,12),i%2?inner:core,(i-1)*.055,.19,.07,0,0,(i-1)*.45);p.scale.set(.075,.13,.055)}
  return f;
 }
-// صورة فوتوغرافية لباقة ورد حقيقية
-const bouquetTexture = new THREE.TextureLoader();
-const photoUrl = 'https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&fm=jpg&q=90&w=1800';
-bouquetTexture.load(photoUrl, texture=>{
- texture.colorSpace=THREE.SRGBColorSpace;
- const photoMat=new THREE.MeshBasicMaterial({map:texture,depthTest:false,depthWrite:false});
- const photo=new THREE.Mesh(new THREE.PlaneGeometry(6.0,7.6),photoMat);
- photo.position.set(0,2.75,2.6); photo.renderOrder=1;
- photo.castShadow=false;
- group.add(photo);
- document.getElementById('loading').remove();
-},undefined,()=>{
- document.getElementById('loading').textContent='تعذر تحميل صورة الباقة. تحقق من الاتصال بالإنترنت.';
-});
-// فراشة زرقاء مجسمة
-const butterfly=new THREE.Group();butterfly.position.set(2.15,4.05,3.0);butterfly.renderOrder=2;group.add(butterfly);
-const blue=mat(0x55b8ff,.28,.12),blue2=mat(0x9bdcff,.25);
-for(const s of [-1,1]){const wing=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),s===1?blue:blue2);wing.scale.set(.36,.52,.09);wing.position.set(s*.25,.05,0);wing.rotation.z=s*.35;butterfly.add(wing);const lower=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),blue);lower.scale.set(.22,.3,.07);lower.position.set(s*.2,-.28,.02);butterfly.add(lower)}
-const body=new THREE.Mesh(new THREE.CapsuleGeometry(.045,.4,4,8),mat(0x26334d));body.rotation.z=Math.PI/2;butterfly.add(body);
-const groundGlow=new THREE.PointLight(0xff7eb5,18,8);groundGlow.position.set(0,1,2);group.add(groundGlow);
-let targetX=-.08,targetY=-.18,drag=false,px=0,py=0,vel=0;
-renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;targetY+=dx*.008;targetX=Math.max(-.55,Math.min(.45,targetX+dy*.004));vel=dx*.0008;px=e.clientX;py=e.clientY});
+// stems and foliage behind the wrapper
+const stems=new THREE.Group();bouquet.add(stems);
+for(let i=0;i<11;i++){const a=i*2.399,r=.45+(i%4)*.16;const x=Math.cos(a)*r,z=Math.sin(a)*r*.55;const s=addMesh(stems,new THREE.CylinderGeometry(.018,.03,2.8,8),green,x*.35,1.2,z*.35,0,0,Math.sin(a)*.12);leaf(stems,x*.65,.85,z*.65,a,.8);leaf(stems,x*.6,1.45,z*.6,-a,.65)}
+// bouquet of eleven individual 3D roses
+const palette=[
+ [[0xe94d82,0xff8eae,0xffc0d0],-0.06],[[0xf6a0b5,0xffc0ce,0xffe1e7],0.04],
+ [[0xb92f60,0xe85c87,0xffa1bb],-0.02],[[0xf1d0b9,0xffe5d4,0xfff2df],0.03],
+ [[0xd84d78,0xf68ba8,0xffc1d0],-0.04],[[0x9c376c,0xd66a9b,0xf0a5c4],0.02],
+ [[0xf5a7b5,0xffcbd4,0xffe6e9],-0.03],[[0xc43e64,0xef7998,0xffb0c4],0.05],
+ [[0xf0c1a8,0xffdfca,0xfff0df],0.01],[[0xd95082,0xf48eac,0xffc5d4],-0.05],
+ [[0xb83e70,0xe879a0,0xf7b4ca],0.02]
+];
+const positions=[[-1.25,4.15,.05],[-.55,4.65,-.28],[.25,4.8,-.18],[1.05,4.35,.02],[1.55,3.9,-.25],[-1.65,3.65,-.15],[-.9,3.75,.45],[0,3.95,.55],[.85,3.75,.48],[1.45,3.35,.3],[-.05,4.55,-.65]];
+positions.forEach((p,i)=>makeRose(bouquet,p[0],p[1],p[2],i===10?.82:.88,palette[i],palette[i][1]));
+// broad folded wrapping paper: tapered cone and overlapping paper flares
+const wrapMat=material(0xe9a0bd,.52),wrapLight=material(0xffc6d8,.48),wrapDark=material(0xc96d99,.5);
+addMesh(bouquet,new THREE.CylinderGeometry(1.75,.48,2.65,64,1,true),wrapMat,0,1.35,0,0,0,0);
+addMesh(bouquet,new THREE.CylinderGeometry(1.77,1.72,.12,64,1,true),wrapLight,0,2.67,0);
+for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const flap=addMesh(bouquet,new THREE.SphereGeometry(1,24,16),i%2?wrapLight:wrapDark,Math.cos(a)*.92,2.38,Math.sin(a)*.5,0,0,a);flap.scale.set(.5,1.35,.055);flap.rotation.z=-Math.cos(a)*.25}
+const band=addMesh(bouquet,new THREE.TorusGeometry(.78,.075,12,64),gold,0,.48,0,Math.PI/2,0,0);band.scale.set(1,.8,1);
+// large satin bow at the front
+const bowMat=material(0xf8c3d7,.28);
+const knot=addMesh(bouquet,new THREE.SphereGeometry(.18,24,18),gold,0,.72,.78);knot.scale.set(1,.8,.65);
+for(const s of [-1,1]){const loop=addMesh(bouquet,new THREE.SphereGeometry(1,28,18),bowMat,s*.43,.83,.72,0,0,s*.32);loop.scale.set(.48,.28,.12);const tail=addMesh(bouquet,new THREE.ConeGeometry(.17,.85,4),wrapMat,s*.22,.18,.76,0,0,s*.22);tail.rotation.x=Math.PI}
+const butterfly=new THREE.Group();butterfly.position.set(2.1,4.45,.7);bouquet.add(butterfly);
+const blue=material(0x54baff,.25,.12),pale=material(0xb2e2ff,.25);
+for(const s of [-1,1]){const w=addMesh(butterfly,new THREE.SphereGeometry(1,20,16),s<0?blue:pale,s*.2,.02,0,0,0,s*.35);w.scale.set(.25,.38,.055);const w2=addMesh(butterfly,new THREE.SphereGeometry(1,20,16),blue,s*.16,-.22,.015,0,0,s*.3);w2.scale.set(.16,.22,.045)}
+addMesh(butterfly,new THREE.CapsuleGeometry(.035,.3,4,8),material(0x26334d),0,0,.04,0,0,Math.PI/2);
+const floor=addMesh(scene,new THREE.CircleGeometry(4,64),material(0x2b1930,.8),0,-.02,0,-Math.PI/2);floor.position.y=-.02;floor.receiveShadow=true;
+document.getElementById('loading').remove();
+let rotY=0,rotX=-.05,drag=false,lastX=0,lastY=0,v=0;
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;rotY+=dx*.008;rotX=Math.max(-.5,Math.min(.5,rotX+dy*.004));v=dx*.0008;lastX=e.clientX;lastY=e.clientY});
 function stop(){drag=false}renderer.domElement.addEventListener('pointerup',stop);renderer.domElement.addEventListener('pointercancel',stop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!drag)targetY+=.0018+vel;vel*=.96;group.rotation.y+=(targetY-group.rotation.y)*.045;group.rotation.x+=(targetX-group.rotation.x)*.045;group.position.y=Math.sin(t*.8)*.045;butterfly.position.y=4.05+Math.sin(t*1.7)*.16;butterfly.position.x=2.15+Math.sin(t*.8)*.22;butterfly.rotation.z=Math.sin(t*2)*.15;renderer.render(scene,camera)}
-animate();
-</script>
-</body></html>
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!drag){rotY+=.002+v;v*=.96}bouquet.rotation.y+=(rotY-bouquet.rotation.y)*.06;bouquet.rotation.x+=(rotX-bouquet.rotation.x)*.06;butterfly.position.y=4.45+Math.sin(t*1.8)*.13;butterfly.rotation.z=Math.sin(t*2.2)*.13;renderer.render(scene,camera)}animate();
+</script></body></html>
